@@ -1,9 +1,0 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jump Game</title></head><body style="font-family:Arial;background:#87CEEB;text-align:center"><h2>🏃 Jump Game</h2><div id="score">Score: 0</div><div id="game" style="position:relative;width:95%;max-width:700px;height:300px;background:#fff;border-bottom:6px solid green;margin:20px auto;overflow:hidden"><div id="p" style="position:absolute;left:50px;bottom:0;width:50px;height:50px;background:orange;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:30px">🏃</div><div id="o" style="position:absolute;left:100%;bottom:0;width:30px;height:50px;background:red"></div></div><button onclick="jump()" style="padding:14px 28px;background:green;color:#fff;border:none;border-radius:10px">JUMP - Laf Dao</button><script>
-let p=document.getElementById('p'),o=document.getElementById('o'),s=document.getElementById('score'),g=document.getElementById('game');
-let sc=0,j=false,go=false,x=g.clientWidth;
-function reset(){x=g.clientWidth}
-function jump(){if(j||go)return;j=true;let b=0;let u=setInterval(()=>{b+=10;p.style.bottom=b+'px';if(b>=120){clearInterval(u);let d=setInterval(()=>{b-=10;p.style.bottom=b+'px';if(b<=0){clearInterval(d);j=false}},20)}},20)}
-document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();jump()}});
-setInterval(()=>{if(go)return;x-=7;o.style.left=x+'px';if(x<-30){reset();sc+=10;s.innerText='Score: '+sc}
-let a=p.getBoundingClientRect(),b=o.getBoundingClientRect();if(a.right>b.left&&a.left<b.right&&a.bottom>b.top){go=true;setTimeout(()=>{alert('Game Over! Score: '+sc);sc=0;s.innerText='Score: 0';p.style.bottom='0px';reset();go=false},100)}},20);
-</script></body></html>
